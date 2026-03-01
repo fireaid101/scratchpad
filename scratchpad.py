@@ -399,8 +399,6 @@ class Editor(QsciScintilla):
                     self.setColor(QColor(text_color))
                     self.setCaretForegroundColor(QColor(text_color))
 
-            else:
-                print("Selector not found.")
             css_file.close()
         else:
             print("Default CSS file not found: {css_file_path}")
