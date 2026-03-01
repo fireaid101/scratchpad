@@ -9,8 +9,9 @@ from PyQt5.QtWidgets import (QApplication, QMainWindow, QAction,
                              QFileDialog, QMessageBox, QStatusBar, QDialog, QInputDialog,
                              QVBoxLayout, QLabel, QLineEdit, QPushButton, QHBoxLayout)
 from PyQt5.QtCore import QThread, pyqtSignal, Qt, QSettings, QSignalBlocker
-from PyQt5.QtGui import QIcon, QFont, QFontDatabase, QTextDocument
+from PyQt5.QtGui import QIcon, QFont, QFontDatabase, QTextDocument, QColor
 from PyQt5.Qsci import QsciScintilla, QsciScintillaBase
+import re
 
 
 
@@ -372,6 +373,38 @@ class Editor(QsciScintilla):
         self.setEolMode(QsciScintilla.EolWindows)
         self._zoom = 0
         self.setUtf8(True) if hasattr(self, 'setUtf8') else None
+
+        css_file_path = os.path.join(os.path.dirname(__file__), 'style.css')
+        
+        if os.path.exists(css_file_path):
+            css_file = open('style.css')
+
+            class_name = 'Editor'
+            regex_pattern = rf"\b{class_name}\b\s*\{{([^}}]*)\}}"
+
+            match = re.search(regex_pattern, css_file.read(), re.IGNORECASE)
+
+            if match:
+                internals = match.group(1).strip()
+
+                bg_match = re.search(r"background-color\s*:\s*([^;]+)", internals)
+                text_match = re.search(r"(?<!-)color\s*:\s*([^;]+)", internals)
+
+                if bg_match:
+                    bg_color = bg_match.group(1).strip()
+                    self.setPaper(QColor(bg_color))
+
+                if text_match:
+                    text_color = text_match.group(1).strip()
+                    self.setColor(QColor(text_color))
+                    self.setCaretForegroundColor(QColor(text_color))
+
+            else:
+                print("Selector not found.")
+            css_file.close()
+        else:
+            print("Default CSS file not found: {css_file_path}")
+            
 
     def append_text(self, text: str):
         try:

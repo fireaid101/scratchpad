@@ -1,0 +1,136 @@
+/*
+    Scratchpad Professional - Really Dark Edition
+*/
+
+Editor {
+  background-color: #000000;
+  color: #ffffff; 
+}
+
+/* Text Area */
+QTextEdit, QDialog QTextEdit, QsciScintilla, QDialog QsciScintilla {
+    font-family: 'Cascadia Code', 'Courier New', monospace;
+  font-weight: 400;
+  font-size: 14px;
+
+  background-color: #000000;
+  color: #ffffff;
+
+  border: 1px solid #1a1a1a;
+  padding: 6px;
+}
+
+/* Label */
+QLabel {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Main Window */
+QMainWindow, QDialog {
+    background-color: #000000;
+}
+
+/* Bottom status Bar */
+QStatusBar {
+    background-color: #0a0a0a;
+    color: #dddddd;
+    border-top: 1px solid #1a1a1a;
+}
+
+/* Top menu Bar */
+QMenuBar {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+/* Menu bar options */
+QMenuBar::item {
+    background: transparent;
+    padding: 6px 12px;
+}
+
+/* Menu bar options when selected */
+QMenuBar::item:selected {
+    background: #1a1a1a;
+}
+
+/* Dropdown Menus */
+QMenu {
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #1f1f1f;
+}
+
+QMenu::item {
+    padding: 6px 20px;
+}
+
+QMenu::item:selected {
+    background-color: #222222;
+}
+
+/* Buttons (Dark Gray) */
+QPushButton, QDialog QPushButton {
+    background-color: #1e1e1e;
+    border: 1px solid #2a2a2a;
+    color: #ffffff;
+
+    padding: 6px 14px;
+    border-radius: 4px;
+}
+
+QPushButton:hover, QDialog QPushButton:hover {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+}
+
+QPushButton:pressed, QDialog QPushButton:pressed {
+    background-color: #161616;
+}
+
+/* Line Edit */
+QLineEdit, QDialog QLineEdit {
+    background-color: #111111;
+    color: #ffffff;
+
+    border: 1px solid #2a2a2a;
+    padding: 4px;
+    border-radius: 3px;
+}
+
+QLineEdit:focus, QDialog QLineEdit:focus {
+    border: 1px solid #444444;
+}
+
+/* Scrollbar */
+QScrollBar:vertical {
+    background: #0d0d0d;
+    width: 12px;
+    margin: 0px;
+}
+
+QScrollBar:horizontal {
+    background: #0d0d0d;
+    height: 12px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical,
+QScrollBar::handle:horizontal {
+    background: #2a2a2a;
+    border-radius: 5px;
+    min-height: 20px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:hover {
+    background: #3a3a3a;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    background: none;
+    border: none;
+}
